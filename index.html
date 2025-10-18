@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Campaña - Abelardo de la Espriella</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a2463 0%, #247ba0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .tiger-logo {
+            font-size: 80px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            color: #0a2463;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #247ba0;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #0a2463;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 3px solid #247ba0;
+            padding-bottom: 15px;
+        }
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .data-card {
+            background: linear-gradient(135deg, #0a2463 0%, #247ba0 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .data-card h3 {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .data-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .data-card .label {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #0a2463 0%, #247ba0 100%);
+            color: white;
+        }
+        
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tbody tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .accion-numero {
+            background: #247ba0;
+            color: white;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+        
+        .accion-title {
+            font-weight: 600;
+            color: #0a2463;
+            margin-bottom: 10px;
+        }
+        
+        .accion-description {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .accion-tactics {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .kpi-badge {
+            background: #e3f2fd;
+            color: #0a2463;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .emoji-card {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #247ba0;
+        }
+        
+        .emoji-card .emoji {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .emoji-card .cantidad {
+            color: #247ba0;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+        
+        .emoji-card .tipo {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .term-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f9f9f9;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            border-left: 3px solid #247ba0;
+        }
+        
+        .term-name {
+            font-weight: 600;
+            color: #0a2463;
+        }
+        
+        .term-count {
+            background: #247ba0;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .sentiment-bar {
+            background: #e0e0e0;
+            height: 35px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            display: flex;
+        }
+        
+        .bar-positive {
+            background: #4caf50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .bar-negative {
+            background: #f44336;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .bar-neutral {
+            background: #9e9e9e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .accionable-row {
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .accionable-row:last-child {
+            border-bottom: none;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .tiger-logo {
+                font-size: 50px;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="tiger-logo">🐯</div>
+            <div class="header-content">
+                <h1>Análisis de Sentimiento</h1>
+                <p class="tagline">Marchas Bogotá 17 octubre</p>
+            </div>
+        </header>
+        
+        <!-- DISTRIBUCIÓN GENERAL DE SENTIMIENTOS -->
+        <div class="section">
+            <h2>📊 DISTRIBUCIÓN GENERAL DE SENTIMIENTOS</h2>
+            
+            <div class="data-grid">
+                <div class="data-card">
+                    <h3>Positivos</h3>
+                    <div class="number">527</div>
+                    <div class="label">9.7%</div>
+                </div>
+                <div class="data-card">
+                    <h3>Negativos</h3>
+                    <div class="number">2.845</div>
+                    <div class="label">52.4%</div>
+                </div>
+                <div class="data-card">
+                    <h3>Neutros</h3>
+                    <div class="number">2.054</div>
+                    <div class="label">37.9%</div>
+                </div>
+                <div class="data-card">
+                    <h3>Total</h3>
+                    <div class="number">5.426</div>
+                    <div class="label">comentarios</div>
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sentimiento</th>
+                        <th>Cantidad</th>
+                        <th>Porcentaje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Positivo</td>
+                        <td>527</td>
+                        <td>9.7%</td>
+                    </tr>
+                    <tr>
+                        <td>Negativo</td>
+                        <td>2.845</td>
+                        <td>52.4%</td>
+                    </tr>
+                    <tr>
+                        <td>Neutro</td>
+                        <td>2.054</td>
+                        <td>37.9%</td>
+                    </tr>
+                    <tr style="font-weight: bold; background: #f0f0f0;">
+                        <td>Total</td>
+                        <td>5.426</td>
+                        <td>100%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- SENTIMIENTOS POR PLATAFORMA -->
+        <div class="section">
+            <h2>📱 SENTIMIENTOS POR PLATAFORMA</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plataforma</th>
+                        <th>Total</th>
+                        <th>Positivo</th>
+                        <th>Negativo</th>
+                        <th>Neutro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Instagram</strong></td>
+                        <td>1.168</td>
+                        <td>100 (8.6%)</td>
+                        <td>808 (69.2%)</td>
+                        <td>260 (22.3%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>YouTube</strong></td>
+                        <td>1.496</td>
+                        <td>158 (10.6%)</td>
+                        <td>748 (50.0%)</td>
+                        <td>590 (39.4%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>X (Twitter)</strong></td>
+                        <td>1.362</td>
+                        <td>111 (8.1%)</td>
+                        <td>612 (44.9%)</td>
+                        <td>639 (46.9%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TikTok</strong></td>
+                        <td>1.379</td>
+                        <td>157 (11.4%)</td>
+                        <td>495 (35.9%)</td>
+                        <td>727 (52.8%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Facebook</strong></td>
+                        <td>21</td>
+                        <td>1 (4.8%)</td>
+                        <td>14 (66.7%)</td>
+                        <td>6 (28.6%)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- TOP 5 TÉRMINOS MÁS UTILIZADOS -->
+        <div class="section">
+            <h2>🔤 TOP 5 TÉRMINOS MÁS UTILIZADOS</h2>
+            
+            <h3 style="color: #f44336; font-size: 1.3em; margin-top: 25px; margin-bottom: 15px;">Términos Negativos Dominantes</h3>
+            <div style="margin-bottom: 30px;">
+                <div class="term-item">
+                    <span class="term-name">Petro</span>
+                    <span class="term-count">548</span>
+                </div>
+                <div class="term-item">
+                    <span class="term-name">Vandalismos/Vándalos</span>
+                    <span class="term-count">285</span>
+                </div>
+                <div class="term-item">
+                    <span class="term-name">Terroristas</span>
+                    <span class="term-count">239</span>
+                </div>
+                <div class="term-item">
+                    <span class="term-name">Bloqueos/Bloqueados</span>
+                    <span class="term-count">187</span>
+                </div>
+                <div class="term-item">
+                    <span class="term-name">Irresponsable/Incapaz</span>
+                    <span class="term-count">156</span>
+                </div>
+            </div>
+            
+            <h3 style="color: #4caf50; font-size: 1.3em; margin-top: 25px; margin-bottom: 15px;">Términos Positivos</h3>
+            <div>
+                <div class="term-item">
+                    <span class="term-name">Pueblo</span>
+                    <span class="term-count">45</span>
+                </div>
+                <div class="term-item">
+                    <span class="term-name">Derechos</span>
+                    <span class="term-count">33</span>
+                </div>
+                <div class="term-item">
+                    <span class="term-name">Resistencia</span>
+                    <span class="term-count">28</span>
+                </div>
+                <div class="term-item">
+                    <span class="term-name">Justicia</span>
+                    <span class="term-count">24</span>
+                </div>
+                <div class="term-item">
+                    <span class="term-name">Solidaridad</span>
+                    <span class="term-count">19</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ANÁLISIS DE EMOJIS -->
+        <div class="section">
+            <h2>😡 ANÁLISIS DE EMOJIS</h2>
+            
+            <div class="emoji-grid">
+                <div class="emoji-card">
+                    <div class="emoji">😡</div>
+                    <div class="cantidad">276</div>
+                    <div class="tipo">Ira</div>
+                </div>
+                <div class="emoji-card">
+                    <div class="emoji">😂</div>
+                    <div class="cantidad">129</div>
+                    <div class="tipo">Ironía/Burla</div>
+                </div>
+                <div class="emoji-card">
+                    <div class="emoji">💩</div>
+                    <div class="cantidad">89</div>
+                    <div class="tipo">Desprecio</div>
+                </div>
+                <div class="emoji-card">
+                    <div class="emoji">🤬</div>
+                    <div class="cantidad">76</div>
+                    <div class="tipo">Insulto</div>
+                </div>
+                <div class="emoji-card">
+                    <div class="emoji">⚔️</div>
+                    <div class="cantidad">64</div>
+                    <div class="tipo">Confrontación</div>
+                </div>
+                <div class="emoji-card">
+                    <div class="emoji">🐀</div>
+                    <div class="cantidad">52</div>
+                    <div class="tipo">Desprecio animal</div>
+                </div>
+                <div class="emoji-card">
+                    <div class="emoji">🙏</div>
+                    <div class="cantidad">62</div>
+                    <div class="tipo">Esperanza/Súplica</div>
+                </div>
+                <div class="emoji-card">
+                    <div class="emoji">🇨🇴</div>
+                    <div class="cantidad">55</div>
+                    <div class="tipo">Identidad nacional</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACCIONABLES - MATRIZ BONITA -->
+        <div class="section">
+            <h2>🎯 ACCIONABLES PARA ABELARDO DE LA ESPRIELLA - CAMPAÑA PRESIDENCIAL</h2>
+            
+            <style>
+                .accionables-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                    gap: 20px;
+                    margin-top: 30px;
+                }
+                
+                .accion-card {
+                    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+                    border-radius: 12px;
+                    overflow: hidden;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                    border-top: 5px solid #247ba0;
+                }
+                
+                .accion-card:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 15px 35px rgba(36, 123, 160, 0.2);
+                }
+                
+                .accion-header {
+                    background: linear-gradient(135deg, #0a2463 0%, #247ba0 100%);
+                    color: white;
+                    padding: 15px 20px;
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                }
+                
+                .accion-numero-badge {
+                    background: rgba(255,255,255,0.3);
+                    width: 45px;
+                    height: 45px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.5em;
+                    font-weight: bold;
+                    border: 2px solid white;
+                }
+                
+                .accion-header h3 {
+                    font-size: 1.1em;
+                    line-height: 1.3;
+                    margin: 0;
+                }
+                
+                .accion-body {
+                    padding: 20px;
+                }
+                
+                .accion-title-small {
+                    color: #0a2463;
+                    font-weight: 600;
+                    margin-bottom: 10px;
+                    font-size: 1em;
+                }
+                
+                .accion-content {
+                    color: #555;
+                    font-size: 0.9em;
+                    line-height: 1.5;
+                    margin-bottom: 15px;
+                }
+                
+                .accion-metrics {
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                }
+                
+                .metric-pill {
+                    background: #e3f2fd;
+                    color: #0a2463;
+                    padding: 6px 12px;
+                    border-radius: 20px;
+                    font-size: 0.8em;
+                    font-weight: 600;
+                    border-left: 3px solid #247ba0;
+                }
+            </style>
+            
+            <div class="accionables-grid">
+                <!-- Card 1 -->
+                <div class="accion-card">
+                    <div class="accion-header">
+                        <div class="accion-numero-badge">1</div>
+                        <h3>Posicionamiento</h3>
+                    </div>
+                    <div class="accion-body">
+                        <div class="accion-content">
+                            <strong>"El Presidente que Colombia Necesita"</strong><br>
+                            Crisis de orden público → plataforma electoral. Gestión pragmática vs Petro.
+                        </div>
+                        <div class="accion-metrics">
+                            <span class="metric-pill">📈 Brand positioning</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="accion-card">
+                    <div class="accion-header">
+                        <div class="accion-numero-badge">2</div>
+                        <h3>Capturar Neutrales</h3>
+                    </div>
+                    <div class="accion-body">
+                        <div class="accion-content">
+                            <strong>37.9% sin posición (2.054 ciudadanos)</strong><br>
+                            Seguridad, Economía, Movilidad, Empleo, Educación
+                        </div>
+                        <div class="accion-metrics">
+                            <span class="metric-pill">🎯 2.000+ conversiones</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="accion-card">
+                    <div class="accion-header">
+                        <div class="accion-numero-badge">3</div>
+                        <h3>Dominar Instagram</h3>
+                    </div>
+                    <div class="accion-body">
+                        <div class="accion-content">
+                            <strong>69.2% negativo - Mayor crítica</strong><br>
+                            Reels virales, Stories, Engagement con datos
+                        </div>
+                        <div class="accion-metrics">
+                            <span class="metric-pill">📊 69% → 40%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="accion-card">
+                    <div class="accion-header">
+                        <div class="accion-numero-badge">4</div>
+                        <h3>YouTube Debate</h3>
+                    </div>
+                    <div class="accion-body">
+                        <div class="accion-content">
+                            <strong>50% negativo - Arena política</strong><br>
+                            Videos 5-8 min, testimonios, comparativas de gestión
+                        </div>
+                        <div class="accion-metrics">
+                            <span class="metric-pill">📺 100K+ views</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="accion-card">
+                    <div class="accion-header">
+                        <div class="accion-numero-badge">5</div>
+                        <h3>X/Twitter Debate</h3>
+                    </div>
+                    <div class="accion-body">
+                        <div class="accion-content">
+                            <strong>44.9% negativo - Líderes opinión</strong><br>
+                            Hilos, datos duros, debate político directo
+                        </div>
+                        <div class="accion-metrics">
+                            <span class="metric-pill">📢 2M+ impressions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="accion-card">
+                    <div class="accion-header">
+                        <div class="accion-numero-badge">6</div>
+                        <h3>Narrativa Unificada</h3>
+                    </div>
+                    <div class="accion-body">
+                        <div class="accion-content">
+                            <strong>"Colombia Primero"</strong><br>
+                            Orden • Seguridad • Economía • Diálogo
+                        </div>
+                        <div class="accion-metrics">
+                            <span class="metric-pill">🎪 Recall 40%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 7 -->
+                <div class="accion-card">
+                    <div class="accion-header">
+                        <div class="accion-numero-badge">7</div>
+                        <h3>Cronograma</h3>
+                    </div>
+                    <div class="accion-body">
+                        <div class="accion-content">
+                            <strong>Plan de activación por fases</strong><br>
+                            Sem 1-2: Redes • Sem 3-4: Earned Media • Mes 2-3: Militancia
+                        </div>
+                        <div class="accion-metrics">
+                            <span class="metric-pill">⏱️ 30 días</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 8 -->
+                <div class="accion-card">
+                    <div class="accion-header">
+                        <div class="accion-numero-badge">8</div>
+                        <h3>Métricas Éxito</h3>
+                    </div>
+                    <div class="accion-body">
+                        <div class="accion-content">
+                            <strong>KPIs presidenciales</strong><br>
+                            1.000+ menciones • 2.000+ conversiones • 20+ cobertura
+                        </div>
+                        <div class="accion-metrics">
+                            <span class="metric-pill">✅ +15% voto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
